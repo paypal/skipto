@@ -1214,7 +1214,7 @@
         }
       } // end function getStrings
       // Create return object
-      var str = "Test",
+      var str = "",
         strings = [];
       getText(elem, strings);
       if (strings.length) str = strings.join(" ");
@@ -1232,7 +1232,7 @@
         if (!ids.length) ids = [labelledbyIds];
         for (var i = 0, l = ids.length; i < l; i += 1) {
           var e = document.getElementById(ids[i]);
-          if (e) str = this.getTextContent(e);
+          str = e ? this.getTextContent(e) : '';
           if (str && str.length) strings.push(str);
         }
         name = strings.join(" ");
@@ -1275,7 +1275,7 @@
         var heading = headings[i];
         var role = heading.getAttribute('role');
         if ((typeof role === 'string') && (role === 'presentation')) continue;
-        if (this.isVisible(heading) && this.isNotEmptyString(heading.innerHTML)) {
+        if (this.isVisible(heading) && this.isNotEmptyString(this.getTextContent(heading))) {
           if (heading.hasAttribute('data-skip-to-id')) {
             dataId = heading.getAttribute('data-skip-to-id');
           } else {
